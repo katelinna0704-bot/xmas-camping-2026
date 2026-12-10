@@ -113,6 +113,17 @@ h2:has(.legend){white-space:nowrap}
 .check span small{display:block;color:var(--muted);font-size:13px;text-decoration:none}
 .sub{font-size:14px;font-weight:700;color:var(--pine);margin-top:4px}
 .rules{margin:0;padding-left:1.3em;display:grid;gap:8px;font-size:15px}
+.sec-h{display:flex;align-items:center;gap:10px}
+.sec-h .num{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pine);color:var(--paper);font-family:var(--display);font-size:16px}
+.shift{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.shift{grid-template-columns:1fr}}
+.shift-day{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;background:var(--bg)}
+.shift-day .kv{grid-template-columns:4em 1fr;font-size:14px}
+.budget{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.budget div{background:var(--amber-soft);border-radius:12px;padding:10px 6px;text-align:center;display:grid;gap:2px}
+.budget span{font-size:13px;color:var(--muted)}
+.budget b{font-family:var(--display);font-weight:400;font-size:clamp(22px,6.5vw,28px);line-height:1.1;color:var(--amber);font-variant-numeric:tabular-nums}
+.budget small{font-size:12px;color:var(--muted)}
 .progress{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .progress i{display:block;height:100%;background:var(--pine);width:0;transition:width .3s}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -290,41 +301,53 @@ h2:has(.legend){white-space:nowrap}
 
 <!-- 分工 -->
 <section data-view="food" hidden>
-  <h2>煮飯分工</h2>
-  <p class="lead">早餐、午餐由各帳自行準備，兩晚的晚餐則採輪流掌廚、共同享用的方式。</p>
+  <h2>餐食安排及費用說明</h2>
 
-  <div class="card day">
-    <div class="day-head"><span class="date">12/25</span><span class="dow">第一晚晚餐</span></div>
-    <dl class="kv">
-      <dt>帳篷 1</dt><dd>貓、阿棟、茜茜、小邱</dd>
-      <dt>帳篷 2</dt><dd>雲澤、Kiki、品諺、Jenny</dd>
-      <dt>帳篷 4</dt><dd>小雞、吳</dd>
-      <dt>帳篷 7</dt><dd>wade、子豪、嘉慶</dd>
-    </dl>
-  </div>
-
-  <div class="card day">
-    <div class="day-head"><span class="date">12/26</span><span class="dow">第二晚晚餐</span></div>
-    <dl class="kv">
-      <dt>帳篷 3</dt><dd>言午、Yui、Samuel、郁文</dd>
-      <dt>帳篷 5</dt><dd>登翔、士堯、震偉</dd>
-      <dt>帳篷 6</dt><dd>張皓、萱軒</dd>
-      <dt>車宿</dt><dd>蛋糕、KR</dd>
-    </dl>
+  <div class="card">
+    <div class="sec-h"><span class="num">一</span><h3>餐食安排</h3></div>
+    <p>早餐、午餐及宵夜由各帳自行準備，<strong>兩晚的晚餐則採輪流掌廚、共同享用</strong>的方式。</p>
+    <p>各帳於指定日期負責準備晚餐，供所有人共同享用。菜色、道數及料理形式不限，可獨立準備，也可與同晚掌廚的帳篷合作，共同採買及烹煮。</p>
+    <div class="shift">
+      <div class="shift-day">
+        <div class="day-head"><span class="date">12/25</span><span class="chip b">第一晚</span></div>
+        <dl class="kv">
+          <dt>帳篷 1</dt><dd>貓、阿棟、茜茜、小邱</dd>
+          <dt>帳篷 2</dt><dd>雲澤、Kiki、品諺、Jenny</dd>
+          <dt>帳篷 4</dt><dd>小雞、吳</dd>
+          <dt>帳篷 7</dt><dd>wade、子豪、嘉慶</dd>
+        </dl>
+      </div>
+      <div class="shift-day">
+        <div class="day-head"><span class="date">12/26</span><span class="chip">第二晚</span></div>
+        <dl class="kv">
+          <dt>帳篷 3</dt><dd>言午、Yui、Samuel、郁文</dd>
+          <dt>帳篷 5</dt><dd>登翔、士堯、震偉</dd>
+          <dt>帳篷 6</dt><dd>張皓、萱軒</dd>
+          <dt>車宿</dt><dd>蛋糕、KR</dd>
+        </dl>
+      </div>
+    </div>
   </div>
 
   <div class="card">
-    <h3>晚餐供餐方式及餐費預算</h3>
-    <p>每帳於指定的晚餐日負責準備料理，供大家一起享用。菜色及道數不限，可自行決定，也可以與其他同晚掌廚的帳篷合作，共同採買及烹煮。</p>
-    <p><strong>餐費預算：每人 750 元（包含兩晚晚餐）</strong></p>
+    <div class="sec-h"><span class="num">二</span><h3>晚餐費用及預算</h3></div>
+    <p>兩晚晚餐的總餐費為<strong>每人 750 元</strong>，各帳依人數計算料理預算：</p>
+    <div class="budget">
+      <div><span>4 人帳</span><b>3,000</b><small>元</small></div>
+      <div><span>3 人帳</span><b>2,250</b><small>元</small></div>
+      <div><span>2 人帳</span><b>1,500</b><small>元</small></div>
+    </div>
+    <p>各帳將上述預算全數用於負責掌廚的當晚，準備供大家共同享用的料理；另一晚則享用其他帳篷依相同人均預算準備的餐點，無須額外支付餐費。</p>
+    <div class="note">例如：4 人帳於第一晚以 3,000 元的預算準備料理，第二晚享用其他帳篷準備的餐點，兩晚晚餐的總支出仍為每人 750 元。</div>
+    <p>同晚掌廚的帳篷也可合併預算，例如兩個 2 人帳合作，即可共同運用 3,000 元準備料理。</p>
+  </div>
+
+  <div class="card">
+    <div class="sec-h"><span class="num">三</span><h3>其他事項</h3></div>
     <ul class="rules">
-      <li>4 人帳：3,000 元</li>
-      <li>3 人帳：2,250 元</li>
-      <li>2 人帳：1,500 元</li>
+      <li>建議同晚掌廚的帳篷事先協調菜色及份量，避免菜色重複或供餐不足。</li>
+      <li>若擔心餐點份量不足，或有個人飲食偏好，各帳可視需求額外準備食材，費用自行負擔。</li>
     </ul>
-    <p>各帳依照人數計算餐費預算，於負責掌廚的當晚準備相應預算的料理，另一晚則享用其他帳篷準備的餐點，無須額外支付餐費。</p>
-    <p class="muted">例如：兩個 2 人帳合作掌廚，即可合併 3,000 元預算，共同準備料理。</p>
-    <p>晚餐不限定料理形式，火鍋、燉菜、燒烤、西式料理等皆可。建議事先與同晚掌廚的帳篷討論菜色，避免重複。</p>
   </div>
 
   <div class="card">
