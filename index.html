@@ -124,6 +124,18 @@ h2:has(.legend){white-space:nowrap}
 .budget span{font-size:13px;color:var(--muted)}
 .budget b{font-family:var(--display);font-weight:400;font-size:clamp(22px,6.5vw,28px);line-height:1.1;color:var(--amber);font-variant-numeric:tabular-nums}
 .budget small{font-size:12px;color:var(--muted)}
+.meal{padding:20px;gap:18px}
+.meal p,.meal li{line-height:1.85}
+.meal .sec-h{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.meal .rules{gap:12px}
+.pt{display:flex;align-items:baseline;gap:10px}
+.pt p{margin:0}
+.tag{flex:none;display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:8px;font-size:14px;white-space:nowrap;background:var(--pine-soft);color:var(--pine)}
+.tag.b{background:var(--berry-soft);color:var(--berry)}
+.flow{display:grid;gap:10px}
+.flow div{display:grid;grid-template-columns:5em 1fr;gap:12px;align-items:baseline;padding:12px 14px;border-radius:12px;background:var(--bg)}
+.flow b{color:var(--pine);font-size:15px;white-space:nowrap}
+.flow p{margin:0;font-size:15px}
 .progress{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .progress i{display:block;height:100%;background:var(--pine);width:0;transition:width .3s}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -303,9 +315,10 @@ h2:has(.legend){white-space:nowrap}
 <section data-view="food" hidden>
   <h2>餐食安排及費用說明</h2>
 
-  <div class="card">
+  <div class="card meal">
     <div class="sec-h"><span class="num">一</span><h3>餐食安排</h3></div>
-    <p>早餐、午餐及宵夜由各帳自行準備，<strong>兩晚的晚餐則採輪流掌廚、共同享用</strong>的方式。</p>
+    <div class="pt"><span class="tag">各帳自理</span><p>早餐、午餐及宵夜由各帳自行準備。</p></div>
+    <div class="pt"><span class="tag b">輪流掌廚</span><p>兩晚的晚餐採輪流掌廚、共同享用的方式。</p></div>
     <p>各帳於指定日期負責準備晚餐，供所有人共同享用。菜色、道數及料理形式不限，可獨立準備，也可與同晚掌廚的帳篷合作，共同採買及烹煮。</p>
     <div class="shift">
       <div class="shift-day">
@@ -329,7 +342,7 @@ h2:has(.legend){white-space:nowrap}
     </div>
   </div>
 
-  <div class="card">
+  <div class="card meal">
     <div class="sec-h"><span class="num">二</span><h3>晚餐費用及預算</h3></div>
     <p>兩晚晚餐的總餐費為<strong>每人 750 元</strong>，各帳依人數計算料理預算：</p>
     <div class="budget">
@@ -337,12 +350,15 @@ h2:has(.legend){white-space:nowrap}
       <div><span>3 人帳</span><b>2,250</b><small>元</small></div>
       <div><span>2 人帳</span><b>1,500</b><small>元</small></div>
     </div>
-    <p>各帳將上述預算全數用於負責掌廚的當晚，準備供大家共同享用的料理；另一晚則享用其他帳篷依相同人均預算準備的餐點，無須額外支付餐費。</p>
+    <div class="flow">
+      <div><b>掌廚當晚</b><p>將上述預算全數用於準備供大家共同享用的料理。</p></div>
+      <div><b>另一晚</b><p>享用其他帳篷依相同人均預算準備的餐點，無須額外支付餐費。</p></div>
+    </div>
     <div class="note">例如：4 人帳於第一晚以 3,000 元的預算準備料理，第二晚享用其他帳篷準備的餐點，兩晚晚餐的總支出仍為每人 750 元。</div>
-    <p>同晚掌廚的帳篷也可合併預算，例如兩個 2 人帳合作，即可共同運用 3,000 元準備料理。</p>
+    <p class="muted">同晚掌廚的帳篷也可合併預算，例如兩個 2 人帳合作，即可共同運用 3,000 元準備料理。</p>
   </div>
 
-  <div class="card">
+  <div class="card meal">
     <div class="sec-h"><span class="num">三</span><h3>其他事項</h3></div>
     <ul class="rules">
       <li>建議同晚掌廚的帳篷事先協調菜色及份量，避免菜色重複或供餐不足。</li>
@@ -350,12 +366,10 @@ h2:has(.legend){white-space:nowrap}
     </ul>
   </div>
 
-  <div class="card">
-    <h3>飲料和酒</h3>
-    <dl class="kv">
-      <dt>飲料</dt><dd>請自行準備</dd>
-      <dt>酒</dt><dd>統一採購啤酒 3 箱、梅酒 5 瓶、紅酒 5 瓶，費用由飲酒者平均分攤</dd>
-    </dl>
+  <div class="card meal">
+    <div class="sec-h"><span class="num">四</span><h3>飲料和酒</h3></div>
+    <div class="pt"><span class="tag">飲料</span><p>請自行準備。</p></div>
+    <div class="pt"><span class="tag b">酒</span><p>統一採購啤酒 3 箱、梅酒 5 瓶、紅酒 5 瓶，費用由飲酒者平均分攤。</p></div>
     <p class="muted">酒量較好或有特別偏好的人，建議另外自備想喝的酒。</p>
   </div>
 </section>
