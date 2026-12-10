@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>哞哞聖誕露營</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding:0}
+[hidden]{display:none!important}
+:root{
+  color-scheme:light;
+  --bg:#f3f7f2; --paper:#ffffff; --ink:#24332b; --muted:#5f7066; --line:#d6e2d8;
+  --pine:#2f6b4f; --pine-soft:#e1efe6; --berry:#c2414b; --berry-soft:#fbe6e7;
+  --amber:#d98a1f; --amber-soft:#fdf0dc; --sky:#3b7fb0; --sky-soft:#e2eef7;
+  --plum:#7d5aa6; --plum-soft:#efe8f7; --stone:#6b6f74; --stone-soft:#eceef0;
+  --teal:#1f7f7a; --teal-soft:#ddf1ef; --rust:#b0582a; --rust-soft:#f8e6da;
+  --display:"Huninn","Noto Sans TC",system-ui,sans-serif;
+  --body:"Noto Sans TC",system-ui,-apple-system,"PingFang TC",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#141c18; --paper:#1c2621; --ink:#e6efe8; --muted:#9db0a4; --line:#2e3c34;
+  --pine:#7cc5a0; --pine-soft:#20352b; --berry:#ef8a92; --berry-soft:#3a2326;
+  --amber:#f0b45c; --amber-soft:#3a2d18; --sky:#82b9e0; --sky-soft:#1d2f3d;
+  --plum:#bba0e0; --plum-soft:#2c2438; --stone:#b4b9be; --stone-soft:#2a2e31; --teal:#72cdc6; --teal-soft:#183533; --rust:#eba27c; --rust-soft:#3a261b; color-scheme:dark}}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;line-height:1.3;margin:0}
+
+/* 封面 */
+.hero{background:var(--paper);border-bottom:1px solid var(--line)}
+.hero .wrap{padding-block:20px 18px;display:grid;gap:10px}
+.hero svg{width:100%;max-width:100%;height:auto;display:block}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--berry)}
+.hero h1{font-size:34px}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:15px;font-size:14px;white-space:nowrap;background:var(--pine-soft);color:var(--pine)}
+.chip.b{background:var(--berry-soft);color:var(--berry)}
+.chip.a{background:var(--amber-soft);color:var(--amber)}
+
+/* 分頁列 */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding-block:8px}
+nav a{display:flex;align-items:center;justify-content:center;height:38px;border-radius:10px;text-decoration:none;color:var(--muted);font-size:15px;white-space:nowrap}
+nav a[aria-current="page"]{background:var(--pine);color:var(--paper)}
+nav a:focus-visible,button:focus-visible,label:focus-within{outline:3px solid var(--amber);outline-offset:2px}
+
+main .wrap{padding-block:22px 48px;display:grid;gap:22px}
+section{display:grid;gap:14px}
+h2{font-size:24px}
+h3{font-size:18px}
+p{margin:0}
+.lead{color:var(--muted)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px}
+.kv{display:grid;grid-template-columns:5.5em 1fr;gap:6px 12px;font-size:15px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;min-width:7.5em;padding:0 14px;border-radius:10px;border:1px solid var(--pine);color:var(--pine);background:transparent;text-decoration:none;font:inherit;font-size:15px;white-space:nowrap;cursor:pointer}
+.btn.solid{background:var(--pine);color:var(--paper)}
+.note{border-left:4px solid var(--amber);background:var(--amber-soft);padding:12px 14px;border-radius:4px 10px 10px 4px;font-size:15px}
+.note.red{border-color:var(--berry);background:var(--berry-soft)}
+
+/* 統計 */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-family:var(--display);font-size:28px;font-weight:400;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+
+/* 名單 */
+.tents{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:420px){.tents{grid-template-columns:1fr}}
+.tent{border-radius:14px;padding:14px;display:grid;gap:8px;align-content:start;border:1px solid var(--line);background:var(--paper)}
+.tent header{display:flex;align-items:center;gap:10px}
+.tent svg{flex:none}
+.tent h3{flex:1}
+.count{font-size:13px;padding:2px 9px;border-radius:10px;background:var(--stone-soft);color:var(--stone);font-variant-numeric:tabular-nums}
+.names{display:flex;flex-wrap:wrap;gap:6px}
+.name{display:inline-flex;align-items:center;justify-content:center;height:30px;min-width:4.2em;padding:0 10px;border-radius:8px;font-size:15px;white-space:nowrap}
+.t1 .name{background:var(--berry-soft);color:var(--berry)}
+.t2 .name{background:var(--sky-soft);color:var(--sky)}
+.t3 .name{background:var(--amber-soft);color:var(--amber)}
+.t4 .name{background:var(--plum-soft);color:var(--plum)}
+.t5 .name{background:var(--pine-soft);color:var(--pine)}
+.t6 .name{background:var(--stone-soft);color:var(--stone)}
+.t7 .name{background:var(--teal-soft);color:var(--teal)}
+.t8 .name{background:var(--rust-soft);color:var(--rust)}
+h2:has(.legend){white-space:nowrap}
+.legend{color:var(--muted);font-family:var(--body);font-size:clamp(12px,3.6vw,15px);white-space:nowrap;margin-left:.2em}
+.legend span{white-space:nowrap}
+.legend svg{width:.8em;height:.7em;margin-right:.15em;vertical-align:-.02em}
+
+/* 行程 */
+.day{display:grid;gap:10px}
+.day-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.day-head .date{font-family:var(--display);font-size:22px}
+.day-head .dow{color:var(--muted);font-size:14px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:4.2em 1fr;gap:12px;padding:10px 0;border-top:1px dashed var(--line)}
+.tl li:first-child{border-top:0}
+.tl time{font-variant-numeric:tabular-nums;color:var(--pine);font-weight:500;font-size:15px}
+.tl small{display:block;color:var(--muted);font-size:14px}
+
+/* 清單 */
+.check{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-radius:8px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--pine);flex:none}
+.check input:checked+span{text-decoration:line-through;color:var(--muted)}
+.check span small{display:block;color:var(--muted);font-size:13px;text-decoration:none}
+.sub{font-size:14px;font-weight:700;color:var(--pine);margin-top:4px}
+.rules{margin:0;padding-left:1.3em;display:grid;gap:8px;font-size:15px}
+.progress{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--pine);width:0;transition:width .3s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.muted{color:var(--muted);font-size:14px}
+
+[data-view]{animation:in .25s ease}
+@keyframes in{from{transform:translateY(6px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){[data-view]{animation:none}.progress i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <svg viewBox="0 0 600 150" role="img" aria-label="山丘上的帳篷、聖誕樹與車宿的車">
+      <path d="M0 120 Q120 70 240 105 T480 95 T600 100 V150 H0Z" fill="var(--pine-soft)"/>
+      <path d="M0 135 Q150 110 300 128 T600 122 V150 H0Z" fill="var(--pine)" opacity=".25"/>
+      <g fill="var(--pine)">
+        <path d="M60 112 l18 -46 l18 46z"/><path d="M66 92 l12 -34 l12 34z"/>
+        <path d="M528 108 l16 -40 l16 40z"/><path d="M533 90 l11 -30 l11 30z"/>
+      </g>
+      <path d="M78 54 l2.5 5 5.5 .8 -4 3.9 1 5.5 -5 -2.6 -5 2.6 1 -5.5 -4 -3.9 5.5 -.8z" fill="var(--amber)"/>
+      <g>
+        <path d="M130 118 l26 -40 l26 40z" fill="var(--berry)"/>
+        <path d="M195 116 l24 -36 l24 36z" fill="var(--sky)"/>
+        <path d="M256 118 l28 -44 l28 44z" fill="var(--amber)"/>
+        <path d="M326 116 l24 -36 l24 36z" fill="var(--plum)"/>
+        <path d="M388 118 l27 -42 l27 42z" fill="var(--pine)"/>
+        <rect x="455" y="96" width="50" height="22" rx="8" fill="var(--stone)"/>
+        <rect x="462" y="86" width="30" height="14" rx="5" fill="var(--stone)"/>
+        <rect x="466" y="89" width="10" height="7" rx="2" fill="var(--paper)" opacity=".7"/><rect x="479" y="89" width="10" height="7" rx="2" fill="var(--paper)" opacity=".7"/>
+        <circle cx="467" cy="118" r="6.5" fill="var(--ink)"/><circle cx="467" cy="118" r="2.5" fill="var(--stone-soft)"/>
+        <circle cx="493" cy="118" r="6.5" fill="var(--ink)"/><circle cx="493" cy="118" r="2.5" fill="var(--stone-soft)"/>
+      </g>
+      <g fill="var(--paper)" opacity=".9">
+        <path d="M152 118 l4 -14 l4 14z"/><path d="M215 116 l4 -12 l4 12z"/><path d="M280 118 l4 -15 l4 15z"/><path d="M346 116 l4 -12 l4 12z"/><path d="M411 118 l4 -14 l4 14z"/>
+      </g>
+      <g fill="var(--amber)" opacity=".7"><circle cx="40" cy="30" r="2"/><circle cx="180" cy="20" r="1.6"/><circle cx="300" cy="38" r="2"/><circle cx="420" cy="18" r="1.6"/><circle cx="570" cy="34" r="2"/></g>
+    </svg>
+    <span class="eyebrow">2026 聖誕包場露營</span>
+    <h1>哞哞露營地</h1>
+    <div class="facts">
+      <span class="chip b">12/25 五 – 12/27 日</span>
+      <span class="chip">兩天兩夜</span>
+      <span class="chip a">24 人包場</span>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="手冊分頁">
+  <div class="wrap">
+    <a href="#home">總覽</a>
+    <a href="#people">分帳</a>
+    <a href="#plan">行程</a>
+    <a href="#food">分工</a>
+    <a href="#gear">裝備</a>
+    <a href="#rent">租借</a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+<!-- 總覽 -->
+<section data-view="home">
+  <h2>營地資訊</h2>
+  <div class="card">
+    <dl class="kv">
+      <dt>營地</dt><dd>哞哞露營地（全場包場）</dd>
+      <dt>地址</dt><dd>苗栗縣頭屋鄉明德路32-8號</dd>
+      <dt>海拔</dt><dd>約 100 公尺，低海拔</dd>
+      <dt>營位</dt><dd>6 帳，每帳 4 人</dd>
+      <dt>日期</dt><dd>12/25（五）進場，12/27（日）離場</dd>
+    </dl>
+    <div class="btns">
+      <a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=%E8%8B%97%E6%A0%97%E7%B8%A3%E9%A0%AD%E5%B1%8B%E9%84%89%E6%98%8E%E5%BE%B7%E8%B7%AF32-8%E8%99%9F" target="_blank" rel="noopener">導航</a>
+      <a class="btn" href="https://m.icamping.app/store/mm720" target="_blank" rel="noopener">營地介紹</a>
+      <button class="btn" id="copyAddr" type="button">複製地址</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>24</b><span>總人數</span></div>
+    <div class="stat"><b>7</b><span>帳篷</span></div>
+    <div class="stat"><b>2</b><span>車宿</span></div>
+  </div>
+
+  <div class="note">
+    <strong>12 月底的晚上會冷。</strong>苗栗低海拔夜間大約 10°C 上下，遇到寒流會更低，睡袋和保暖衣物請準備到 5°C 等級。
+  </div>
+</section>
+
+<!-- 分帳 -->
+<section data-view="people" hidden>
+  <h2>分帳名單<span class="legend">（<span><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M2 22 L14 2 L26 22Z" fill="currentColor"/></svg>自備帳篷</span>，<span><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 21.5 L14 3 L25 21.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>需租借帳篷</span>）</span></h2>
+
+  <div class="tents" id="tents">
+    <article class="tent t1">
+      <header><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 22 L14 2 L26 22Z" fill="var(--berry)"/><path d="M11 22 L14 14 L17 22Z" fill="var(--paper)"/></svg><h3>帳篷 1</h3><span class="count">4 人</span></header>
+      <div class="names"><span class="name">貓</span><span class="name">阿棟</span><span class="name">茜茜</span><span class="name">小邱</span></div>
+    </article>
+    <article class="tent t2">
+      <header><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 22 L14 2 L26 22Z" fill="var(--sky)"/><path d="M11 22 L14 14 L17 22Z" fill="var(--paper)"/></svg><h3>帳篷 2</h3><span class="count">4 人</span></header>
+      <div class="names"><span class="name">雲澤</span><span class="name">Kiki</span><span class="name">品諺</span><span class="name">Jenny</span></div>
+    </article>
+    <article class="tent t3">
+      <header><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><path d="M3 21.5 L14 3 L25 21.5Z" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linejoin="round"/></svg><h3>帳篷 3</h3><span class="count">4 人</span></header>
+      <div class="names"><span class="name">言午</span><span class="name">Yui</span><span class="name">Samuel</span><span class="name">郁文</span></div>
+    </article>
+    <article class="tent t4">
+      <header><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 22 L14 2 L26 22Z" fill="var(--plum)"/><path d="M11 22 L14 14 L17 22Z" fill="var(--paper)"/></svg><h3>帳篷 4</h3><span class="count">2 人</span></header>
+      <div class="names"><span class="name">小雞</span><span class="name">吳</span></div>
+    </article>
+    <article class="tent t7">
+      <header><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 22 L14 2 L26 22Z" fill="var(--teal)"/><path d="M11 22 L14 14 L17 22Z" fill="var(--paper)"/></svg><h3>帳篷 5</h3><span class="count">3 人</span></header>
+      <div class="names"><span class="name">登翔</span><span class="name">士堯</span><span class="name">震偉</span></div>
+    </article>
+    <article class="tent t8">
+      <header><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 22 L14 2 L26 22Z" fill="var(--rust)"/><path d="M11 22 L14 14 L17 22Z" fill="var(--paper)"/></svg><h3>帳篷 6</h3><span class="count">2 人</span></header>
+      <div class="names"><span class="name">張皓</span><span class="name">萱軒</span></div>
+    </article>
+    <article class="tent t5">
+      <header><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 22 L14 2 L26 22Z" fill="var(--pine)"/><path d="M11 22 L14 14 L17 22Z" fill="var(--paper)"/></svg><h3>帳篷 7</h3><span class="count">3 人</span></header>
+      <div class="names"><span class="name">wade</span><span class="name">子豪</span><span class="name">嘉慶</span></div>
+    </article>
+    <article class="tent t6">
+      <header><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><rect x="2" y="10" width="24" height="10" rx="4" fill="var(--stone)"/><rect x="6" y="5" width="14" height="7" rx="3" fill="var(--stone)"/><circle cx="8" cy="21" r="2.5" fill="var(--ink)"/><circle cx="20" cy="21" r="2.5" fill="var(--ink)"/></svg><h3>車宿</h3><span class="count">2 人</span></header>
+      <div class="names"><span class="name">蛋糕</span><span class="name">KR</span></div>
+    </article>
+  </div>
+
+  <div class="note">
+    營地以 1 帳 4 人、共 6 帳 24 人為準。一帳可開一台車，每多一台車加收 200 元。實際狀況以當天營主說明為主。
+  </div>
+</section>
+
+<!-- 行程 -->
+<section data-view="plan" hidden>
+  <h2>兩天兩夜行程</h2>
+  <p class="lead">時間是暫定，入營和拔營時間以營主規定為準。</p>
+  <div class="note"><strong>早餐、午餐、宵夜各帳自理。</strong>兩晚晚餐輪流準備，規則看「分工」分頁。</div>
+
+  <div class="card day">
+    <div class="day-head"><span class="date">12/25</span><span class="dow">星期五 聖誕節</span><span class="chip b">第一天</span></div>
+    <ol class="tl">
+      <li><time>上午</time><div>出發前採買</div></li>
+      <li><time>入營</time><div>抵達營地<small>先停車卸裝備，再分配營位</small></div></li>
+      <li><time>下午</time><div>搭帳篷</div></li>
+      <li><time>傍晚</time><div>生火、準備晚餐</div></li>
+      <li><time>晚上</time><div>晚餐<small>由下列帳篷準備：</small><small>帳篷 1：貓、阿棟、茜茜、小邱</small><small>帳篷 2：雲澤、Kiki、品諺、Jenny</small><small>帳篷 4：小雞、吳</small><small>帳篷 7：wade、子豪、嘉慶</small></div></li>
+      <li><time>晚餐後</time><div>聖誕交換禮物<small>天堂：1,000 元</small><small>地獄：100 元</small></div></li>
+    </ol>
+  </div>
+
+  <div class="card day">
+    <div class="day-head"><span class="date">12/26</span><span class="dow">星期六</span><span class="chip">第二天</span></div>
+    <ol class="tl">
+      <li><time>早上</time><div>早餐<small>各帳自理</small></div></li>
+      <li><time>中午</time><div>午餐<small>各帳自理</small></div></li>
+      <li><time>下午</time><div>營地自由活動<small>桌遊、釣魚、聊天、睡午覺</small></div></li>
+      <li><time>下午</time><div>戰鬥陀螺大賽<small>自由參加</small></div></li>
+      <li><time>晚上</time><div>晚餐<small>由下列帳篷準備：</small><small>帳篷 3：言午、Yui、Samuel、郁文</small><small>帳篷 5：登翔、士堯、震偉</small><small>帳篷 6：張皓、萱軒</small><small>車宿：蛋糕、KR</small></div></li>
+    </ol>
+  </div>
+
+  <div class="card day">
+    <div class="day-head"><span class="date">12/27</span><span class="dow">星期日</span><span class="chip a">第三天</span></div>
+    <ol class="tl">
+      <li><time>早上</time><div>早餐、晾乾帳篷<small>早餐各帳自理。冬天早上露水重，太陽出來先晾外帳</small></div></li>
+      <li><time>上午</time><div>收帳、整理垃圾、清場</div></li>
+      <li><time>離場</time><div>拍大合照後賦歸</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 分工 -->
+<section data-view="food" hidden>
+  <h2>煮飯分工</h2>
+  <p class="lead">兩晚晚餐以帳篷為單位輪流掌廚；早餐、午餐與宵夜由各帳自理。</p>
+
+  <div class="card day">
+    <div class="day-head"><span class="date">12/25</span><span class="dow">第一晚晚餐</span></div>
+    <dl class="kv">
+      <dt>帳篷 1</dt><dd>貓、阿棟、茜茜、小邱</dd>
+      <dt>帳篷 2</dt><dd>雲澤、Kiki、品諺、Jenny</dd>
+      <dt>帳篷 4</dt><dd>小雞、吳</dd>
+      <dt>帳篷 7</dt><dd>wade、子豪、嘉慶</dd>
+    </dl>
+  </div>
+
+  <div class="card day">
+    <div class="day-head"><span class="date">12/26</span><span class="dow">第二晚晚餐</span></div>
+    <dl class="kv">
+      <dt>帳篷 3</dt><dd>言午、Yui、Samuel、郁文</dd>
+      <dt>帳篷 5</dt><dd>登翔、士堯、震偉</dd>
+      <dt>帳篷 6</dt><dd>張皓、萱軒</dd>
+      <dt>車宿</dt><dd>蛋糕、KR</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3>晚餐餐費預算</h3>
+    <p>菜色由各帳自行決定、一起採買烹煮。每人出 750 元，同帳合計後一起買菜：</p>
+    <div class="facts"><span class="chip a">4 人帳 3,000 元</span><span class="chip a">3 人帳 2,250 元</span><span class="chip a">2 人帳 1,500 元</span></div>
+    <ul class="rules">
+      <li>每人 750 元即為兩晚晚餐的全部費用，由別帳掌廚的那一晚無需再另外支付。</li>
+      <li>同晚掌廚的帳篷可合併預算，共同採買、一起料理。</li>
+      <li>建議事先與同晚掌廚的帳篷交流菜色，避免重複。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>飲料和酒</h3>
+    <dl class="kv">
+      <dt>飲料</dt><dd>請自行準備</dd>
+      <dt>酒</dt><dd>統一採購啤酒 3 箱、梅酒 5 瓶、紅酒 5 瓶，費用由飲酒者平均分攤</dd>
+    </dl>
+    <p class="muted">酒量較好或有特別偏好的人，建議另外自備想喝的酒。</p>
+  </div>
+</section>
+
+<!-- 裝備 -->
+<section data-view="gear" hidden>
+  <h2>裝備清單</h2>
+  <p class="lead">打勾會記在你自己的手機上，每個人各自打勾。</p>
+  <div class="row"><span class="muted" id="gearCount"></span><button class="btn" id="resetGear" type="button">全部清除</button></div>
+  <div class="progress" aria-hidden="true"><i id="gearBar"></i></div>
+
+  <div class="card">
+    <h3>個人要帶</h3>
+    <ul class="check">
+      <li><label><input type="checkbox" id="g-cup"><span>餐具<small>碗筷、杯子、盤子</small></span></label></li>
+      <li><label><input type="checkbox" id="g-wash"><span>盥洗用品<small>洗髮精、沐浴乳、牙刷牙膏、個人毛巾</small></span></label></li>
+      <li><label><input type="checkbox" id="g-jacket"><span>保暖衣物<small>日夜溫差較大</small></span></label></li>
+      <li><label><input type="checkbox" id="g-med"><span>個人藥品</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>每帳基礎裝備</h3>
+    <ul class="check">
+      <li><label><input type="checkbox" id="t-tent"><span>帳篷、地布</span></label></li>
+      <li><label><input type="checkbox" id="t-peg"><span>營釘、營繩、槌子</span></label></li>
+      <li><label><input type="checkbox" id="t-light"><span>帳篷燈</span></label></li>
+      <li><label><input type="checkbox" id="t-ext"><span>延長線</span></label></li>
+      <li><label><input type="checkbox" id="t-table"><span>桌椅</span></label></li>
+      <li><label><input type="checkbox" id="t-stove"><span>卡式爐、瓦斯罐、點火器</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>每帳建議自備</h3>
+    <p class="muted">依各帳需求帶就好，不用全部帶。早餐、午餐、宵夜都是各帳自理，如果只是煮泡麵，就不用帶這麼多。</p>
+    <p class="sub">清潔用品</p>
+    <ul class="check">
+      <li><label><input type="checkbox" id="s-trash"><span>垃圾袋</span></label></li>
+      <li><label><input type="checkbox" id="s-dish"><span>洗碗精、菜瓜布</span></label></li>
+      <li><label><input type="checkbox" id="s-paper"><span>衛生紙、廚房紙巾、濕紙巾</span></label></li>
+      <li><label><input type="checkbox" id="s-rag"><span>抹布</span></label></li>
+    </ul>
+    <p class="sub">炊具</p>
+    <ul class="check">
+      <li><label><input type="checkbox" id="s-pan"><span>平底鍋、湯鍋</span></label></li>
+      <li><label><input type="checkbox" id="s-spatula"><span>鍋鏟、大湯匙</span></label></li>
+      <li><label><input type="checkbox" id="s-knife"><span>菜刀、剪刀、砧板</span></label></li>
+      <li><label><input type="checkbox" id="s-basket"><span>洗菜瀝水籃</span></label></li>
+      <li><label><input type="checkbox" id="s-net"><span>曬碗網<small>吊掛式，洗好的餐具放進去通風晾乾</small></span></label></li>
+      <li><label><input type="checkbox" id="s-plate"><span>盛菜用的盤子</span></label></li>
+    </ul>
+    <p class="sub">調味料</p>
+    <ul class="check">
+      <li><label><input type="checkbox" id="s-oil"><span>油</span></label></li>
+      <li><label><input type="checkbox" id="s-salt"><span>鹽巴或玫瑰鹽</span></label></li>
+      <li><label><input type="checkbox" id="s-spice"><span>黑胡椒粉、孜然粉、辣椒粉</span></label></li>
+    </ul>
+    <p class="sub">其他</p>
+    <ul class="check">
+      <li><label><input type="checkbox" id="s-cooler"><span>冰桶、冰塊</span></label></li>
+      <li><label><input type="checkbox" id="s-water"><span>飲用水</span></label></li>
+      <li><label><input type="checkbox" id="s-game"><span>桌遊、藍牙喇叭</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 租借 -->
+<section data-view="rent" hidden>
+  <h2>帳篷租借推薦</h2>
+  <p class="lead">沒有帳篷的可以用租的。4～5 人帳一趟行情大約 500～600 元，價格以店家當下公告為準。</p>
+
+  <div class="note">
+    <strong>挑帳篷建議多 1～2 人的空間。</strong>4 個人睡建議租 5～6 人帳，行李才放得下。12/25 遇到週末，越早預約越好。
+  </div>
+
+  <div class="card">
+    <h3>每帳建議租借</h3>
+    <div class="facts">
+      <span class="chip">桌子</span><span class="chip">椅子</span><span class="chip">卡式爐</span><span class="chip">睡墊</span><span class="chip">睡袋</span><span class="chip">延長線</span><span class="chip">營燈</span>
+    </div>
+    <p class="muted">只有帳篷 3 要租帳篷，其他帳都自備。</p>
+  </div>
+
+  <div class="card">
+    <h3>金典戶外</h3>
+    <p class="muted">台中，四人包套一次租齊，下面是三天兩夜的價格</p>
+    <dl class="kv">
+      <dt>四人露營趣</dt><dd><strong>2,900 元</strong>，提前三週預訂 2,610 元<br><span class="muted">Coleman 帳篷、椅子 4 張、桌子、睡墊、營燈、延長線、卡式爐</span></dd>
+      <dt>四人好眠組</dt><dd><strong>4,000 元</strong>，提前三週預訂 3,600 元<br><span class="muted">Coleman 黑膠帳、椅子 4 張、桌子、床墊、營燈、延長線、卡式爐</span></dd>
+      <dt>預訂期限</dt><dd>要拿提前三週優惠，12/4 前要訂</dd>
+      <dt>門市</dt><dd>台中北屯、大里各一間</dd>
+      <dt>電話</dt><dd>0917-674-006、0937-707-355</dd>
+    </dl>
+    <div class="btns">
+      <a class="btn solid" href="https://www.jd-tent.com/products/index.php?title_id=18909" target="_blank" rel="noopener">租借清單</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E9%87%91%E5%85%B8%E6%88%B6%E5%A4%96" target="_blank" rel="noopener">導航</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>逐露天下</h3>
+    <p class="muted">台北、台中取件，以 3 天計價</p>
+    <dl class="kv">
+      <dt>台北取還</dt><dd>板橋出租站：新北市板橋區環漢路四段662號之一<br>每天 12:00–21:00、02-26874188</dd>
+      <dt>台中取還</dt><dd>太平總部：台中市太平區東平路773號3樓<br>04-22791252</dd>
+      <dt>四人帳</dt><dd>KAZMI 提爾四人帳，1,000 元</dd>
+      <dt>大帳</dt><dd>Coleman 3025 帳，1,200 元</dd>
+    </dl>
+    <div class="btns">
+      <a class="btn solid" href="https://rentals.campworld.tw/commodity/" target="_blank" rel="noopener">租借清單</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%8C%97%E5%B8%82%E6%9D%BF%E6%A9%8B%E5%8D%80%E7%92%B0%E6%BC%A2%E8%B7%AF%E5%9B%9B%E6%AE%B5662%E8%99%9F%E4%B9%8B%E4%B8%80" target="_blank" rel="noopener">板橋導航</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%A4%AA%E5%B9%B3%E5%8D%80%E6%9D%B1%E5%B9%B3%E8%B7%AF773%E8%99%9F" target="_blank" rel="noopener">太平導航</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>露遊趣</h3>
+    <p class="muted">台中西屯，帳篷、天幕、充氣帳、車宿裝備都有出租</p>
+    <dl class="kv">
+      <dt>地點</dt><dd>台中市西屯區福雅路482巷138號</dd>
+      <dt>營業時間</dt><dd>週一至週日 10:00–20:00</dd>
+      <dt>電話</dt><dd>04-24637060、0981-764006</dd>
+    </dl>
+    <div class="btns">
+      <a class="btn solid" href="https://www.luyouqu.com.tw/products-1.html" target="_blank" rel="noopener">租借清單</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%B1%AF%E5%8D%80%E7%A6%8F%E9%9B%85%E8%B7%AF482%E5%B7%B7138%E8%99%9F" target="_blank" rel="noopener">導航</a>
+    </div>
+  </div>
+
+  <div class="note red">
+    租的帳篷大多不能在帳內吃東西、抽菸，也要遠離火源。收帳前記得晾乾，濕的還回去可能會被收清潔費。
+  </div>
+</section>
+
+</div>
+</main>
+
+<script>
+(function(){
+  var views=["home","people","plan","food","gear","rent"];
+  function show(){
+    var v=(location.hash||"#home").slice(1); if(views.indexOf(v)<0) v="home";
+    document.querySelectorAll("[data-view]").forEach(function(s){s.hidden=s.dataset.view!==v});
+    document.querySelectorAll("nav a").forEach(function(a){
+      if(a.getAttribute("href")==="#"+v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",show); show();
+
+  // 複製地址
+  document.getElementById("copyAddr").addEventListener("click",function(e){
+    var b=e.currentTarget, txt="苗栗縣頭屋鄉明德路32-8號";
+    try{
+      navigator.clipboard.writeText(txt).then(function(){b.textContent="已複製";setTimeout(function(){b.textContent="複製地址"},1500)},function(){b.textContent=txt});
+    }catch(err){b.textContent=txt}
+  });
+
+  // 勾選記錄
+  var KEY="moomoo-camp-checks", saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+  var boxes=document.querySelectorAll(".check input");
+  boxes.forEach(function(b){ if(saved[b.id]) b.checked=true; b.addEventListener("change",function(){saved[b.id]=b.checked;save();count()}); });
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+  function count(){
+    var g=document.querySelectorAll('[data-view="gear"] .check input'), done=0;
+    g.forEach(function(b){if(b.checked)done++});
+    document.getElementById("gearCount").textContent="已準備 "+done+" / "+g.length;
+    document.getElementById("gearBar").style.width=(done/g.length*100)+"%";
+  }
+  document.getElementById("resetGear").addEventListener("click",function(){
+    document.querySelectorAll('[data-view="gear"] .check input').forEach(function(b){b.checked=false;saved[b.id]=false});
+    save();count();
+  });
+  count();
+})();
+</script>
+</body>
+</html>
