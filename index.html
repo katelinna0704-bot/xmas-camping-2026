@@ -141,7 +141,7 @@ h2:has(.legend){white-space:nowrap}
 .wx .na{background:var(--stone-soft)}
 .wx span{font-size:12px;color:var(--muted)}
 .wx .d{font-size:13px;color:var(--ink)}
-.wx b{font-family:var(--display);font-weight:400;font-size:20px;color:var(--sky)}
+.wx b{font-family:var(--display);font-weight:400;font-size:clamp(16px,4.6vw,20px);white-space:nowrap;color:var(--sky)}
 .wx .na b{color:var(--muted)}
 .wx .t{font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
 .meal{padding:20px;gap:18px}
@@ -164,6 +164,34 @@ h2:has(.legend){white-space:nowrap}
 [data-view]{animation:in .25s ease}
 @keyframes in{from{transform:translateY(6px)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){[data-view]{animation:none}.progress i{transition:none}}
+
+.tent.ours{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.menu-hint{display:inline-flex;align-items:center;gap:6px;justify-self:start;margin-top:4px;font-size:14px;color:var(--pine);font-weight:500}
+.menu-hint::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg)}
+#menuDlg{width:100%;max-width:640px;height:100%;max-height:100%;margin:0 auto;padding:0;border:0;background:var(--bg);color:var(--ink)}
+#menuDlg::backdrop{background:rgba(0,0,0,.45)}
+#menuDlg[open]{display:flex;flex-direction:column}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(12px,env(safe-area-inset-top,0px)) 16px 12px;background:var(--paper);border-bottom:1px solid var(--line)}
+.dlg-head h2{font-size:20px}
+.dlg-head .btn{min-width:0;height:36px}
+.dlg-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 16px;background:var(--paper);border-bottom:1px solid var(--line)}
+.dlg-tabs button{height:40px;border-radius:10px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:15px;cursor:pointer}
+.dlg-tabs button[aria-selected="true"]{background:var(--pine);color:var(--paper)}
+.dlg-body{flex:1;overflow-y:auto;padding:16px 16px 40px;-webkit-overflow-scrolling:touch}
+.dlg-body>div{display:grid;gap:14px}
+.meal-card .day-head{align-items:center}
+.meal-card .day-head .count{margin-left:auto}
+.dish{border-top:1px dashed var(--line)}
+.dish summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-size:16px}
+.dish summary::-webkit-details-marker{display:none}
+.dish summary b{font-weight:400;font-size:14px;color:var(--pine);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dish summary b::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.dish[open] summary b::after{transform:rotate(-135deg) translateY(-2px)}
+.dish-body{display:grid;gap:10px;padding:2px 0 14px}
+.dish-body ol{margin:0;padding-left:1.3em;display:grid;gap:6px;font-size:15px;line-height:1.75}
+.dish-body .btn{justify-self:start}
+.shop-h{display:flex;align-items:center;gap:10px}
+.shop-h .count{margin-left:auto}
 </style>
 </head>
 <body>
@@ -250,7 +278,7 @@ h2:has(.legend){white-space:nowrap}
   <h2>分帳名單<span class="legend">（<span><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M2 22 L14 2 L26 22Z" fill="currentColor"/></svg>自備帳篷</span>，<span><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 21.5 L14 3 L25 21.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>需租借帳篷</span>）</span></h2>
 
   <div class="tents" id="tents">
-    <article class="tent t1">
+    <article class="tent t1 ours" role="button" tabindex="0" aria-haspopup="dialog">
       <header><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 22 L14 2 L26 22Z" fill="var(--berry)"/><path d="M11 22 L14 14 L17 22Z" fill="var(--paper)"/></svg><h3>帳篷 1</h3><span class="count">4 人</span></header>
       <div class="names"><span class="name">貓</span><span class="name">阿棟</span><span class="name">茜茜</span><span class="name">小邱</span></div>
     </article>
@@ -262,7 +290,7 @@ h2:has(.legend){white-space:nowrap}
       <header><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><path d="M3 21.5 L14 3 L25 21.5Z" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linejoin="round"/></svg><h3>帳篷 3</h3><span class="count">4 人</span></header>
       <div class="names"><span class="name">言午</span><span class="name">Yui</span><span class="name">Samuel</span><span class="name">郁文</span></div>
     </article>
-    <article class="tent t4">
+    <article class="tent t4 ours" role="button" tabindex="0" aria-haspopup="dialog">
       <header><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 22 L14 2 L26 22Z" fill="var(--plum)"/><path d="M11 22 L14 14 L17 22Z" fill="var(--paper)"/></svg><h3>帳篷 4</h3><span class="count">2 人</span></header>
       <div class="names"><span class="name">小雞</span><span class="name">吳</span></div>
     </article>
@@ -401,17 +429,17 @@ h2:has(.legend){white-space:nowrap}
   <h2>天氣預報</h2>
   <div class="card">
     <h3>營地天氣</h3>
-    <p class="muted">12/19 查詢的預報，越接近出發越準，出發前再更新一次。</p>
+    <p class="muted">12/22 晚上查詢的預報，越接近出發越準。</p>
     <div class="wx">
-      <div><span class="d">12/25 五</span><b>多雲</b><span class="t">12–19°C</span><span>降雨 15%</span><span>陣風 53 km/h</span></div>
-      <div><span class="d">12/26 六</span><b>多雲</b><span class="t">12–14°C</span><span>降雨 10%</span><span>陣風 53 km/h</span></div>
-      <div class="na"><span class="d">12/27 日</span><b>—</b><span>預報還沒出來</span></div>
+      <div><span class="d">12/25 五</span><b>多雲</b><span class="t">11–18°C</span><span>降雨 10%</span><span>陣風 55 km/h</span></div>
+      <div><span class="d">12/26 六</span><b>多雲</b><span class="t">9–11°C</span><span>降雨 10%</span><span>陣風 64 km/h</span></div>
+      <div><span class="d">12/27 日</span><b>晴</b><span class="t">9–12°C</span><span>降雨 5%</span><span>陣風 51 km/h</span></div>
     </div>
-    <p>目前看兩天都是多雲，降雨機率不高。<strong>12/26 會明顯變冷</strong>，白天只有 14°C 左右，晚上約 12°C；兩天的<strong>風都偏大</strong>，搭帳篷時營釘、營繩要打牢，天幕也要固定好。</p>
+    <p>三天降雨機率都只有 5～10%，12/25 晚上最高 20%，頂多零星小雨。<strong>12/26 起明顯變冷</strong>，白天只有 11°C 左右，晚上會降到 9°C；12/25 晚上到 12/26 <strong>風最大</strong>，陣風可達 60 km/h 以上，營釘、營繩要打牢，天幕也要固定好。</p>
   </div>
 
   <div class="note">
-    <strong>12 月底的晚上會冷。</strong>苗栗低海拔夜間大約 10°C 上下，遇到寒流會更低，睡袋和保暖衣物請準備到 5°C 等級。
+    <strong>12 月底的晚上會冷。</strong>這次預報晚上會降到 9°C 左右，加上風大，體感會更冷，睡袋和保暖衣物請準備到 5°C 等級。
   </div>
 </section>
 
@@ -553,6 +581,37 @@ h2:has(.legend){white-space:nowrap}
 </div>
 </main>
 
+<dialog id="menuDlg" aria-labelledby="menuTitle">
+  <div class="dlg-head">
+    <h2 id="menuTitle">帳篷 1 和 4 的伙食</h2>
+    <button class="btn" type="button" id="menuClose">關閉</button>
+  </div>
+  <div class="dlg-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="menu" aria-selected="true">每日菜單</button>
+    <button type="button" role="tab" data-tab="shop" aria-selected="false">採買清單</button>
+  </div>
+  <div class="dlg-body">
+    <div data-pane="menu">
+      <p class="lead">貓、阿棟、茜茜、小邱、小雞、吳一起搭伙。點菜名看做法。</p>
+      <div class="card meal-card"><div class="day-head"><span class="date">12/25</span><span class="chip b">晚餐</span><span class="count">26 人份</span></div><details class="dish"><summary><span>節瓜蝦滑</span><b>做法</b></summary><div class="dish-body"><ol><li>節瓜切成微厚的片，中間劃一刀，不要切斷。</li><li>在劃開的地方擠入蝦滑。</li><li>油熱後下鍋，蓋上鍋蓋，燜煎到兩面金黃。</li></ol><a class="btn solid" href="https://www.instagram.com/reel/DEZkliAhkYI/" target="_blank" rel="noopener">看影片</a></div></details><details class="dish"><summary><span>蘑菇濃湯</span><b>做法</b></summary><div class="dish-body"><p class="muted">26 人份要用大湯鍋，可以分兩鍋煮。</p><ol><li>洋蔥切丁、蘑菇切片。</li><li>大鍋放奶油，小火把洋蔥炒到透明，再放蘑菇炒到變軟出水。</li><li>撒麵粉炒勻，炒到看不到白色粉粒。</li><li>分次倒入牛奶和水，邊倒邊攪，加雞高湯塊，煮到濃稠。</li><li>最後倒鮮奶油，用鹽、黑胡椒調味。</li></ol></div></details><details class="dish"><summary><span>煎牛小排</span><b>做法</b></summary><div class="dish-body"><ol><li>牛小排提早退冰，用紙巾擦乾表面。</li><li>兩面撒鹽和黑胡椒。</li><li>鍋子燒到很熱再下少許油，每面大火煎 1～2 分鐘。</li><li>關小火放奶油和蒜片，用湯匙把奶油淋在肉上。</li><li>起鍋靜置 3 分鐘再切，肉汁比較不會流掉。</li></ol></div></details><details class="dish"><summary><span>起司辣炒年糕雞</span><b>做法</b></summary><div class="dish-body"><p><b>醬料</b>：韓式辣醬、韓式辣椒粉、醬油、糖、味醂、蒜末，全部 1:1，各約 6～7 大匙，試味道再調整。</p><ol><li>雞腿肉切成好入口的大小，跟醬料拌勻，冰箱醃 1 小時以上，醃一晚更好。</li><li>中火熱鍋加油，放醃好的雞肉和年糕下去炒。</li><li>雞肉表面變白開始熟，加地瓜一起炒。</li><li>雞肉熟一半以上，加洋蔥和高麗菜。</li><li>最後放蔥段稍微拌炒，關火。</li><li>撒上起司絲，蓋鍋讓起司融化。</li></ol><a class="btn solid" href="https://youtu.be/_f9ymmHQzCc" target="_blank" rel="noopener">看影片</a></div></details></div>
+      <div class="card meal-card"><div class="day-head"><span class="date">12/25</span><span class="chip">宵夜</span><span class="count">6 人份</span></div><details class="dish"><summary><span>泡麵</span><b>做法</b></summary><div class="dish-body"><ol><li>照包裝說明煮。</li><li>想加料可以放蛋或切塊的麻糬。</li></ol></div></details><details class="dish"><summary><span>可頌</span><b>做法</b></summary><div class="dish-body"><ol><li>平底鍋不放油，小火乾烙兩面，熱了就好吃。</li></ol></div></details></div>
+      <div class="card meal-card"><div class="day-head"><span class="date">12/26</span><span class="chip">早餐</span><span class="count">6 人份</span></div><details class="dish"><summary><span>可頌</span><b>做法</b></summary><div class="dish-body"><ol><li>平底鍋不放油，小火乾烙兩面。</li></ol></div></details><details class="dish"><summary><span>炒蛋</span><b>做法</b></summary><div class="dish-body"><ol><li>蛋加少許牛奶和鹽打散。</li><li>鍋子放奶油，小火融化後倒入蛋液。</li><li>用鍋鏟慢慢推，半熟的時候就關火，用餘熱讓它熟。</li></ol></div></details><details class="dish"><summary><span>香腸</span><b>做法</b></summary><div class="dish-body"><ol><li>鍋子加一點水和少許油，放香腸中小火煮到水收乾。</li><li>一邊翻動，煎到表面焦香。</li></ol></div></details></div>
+      <div class="card meal-card"><div class="day-head"><span class="date">12/26</span><span class="chip">午餐</span><span class="count">6 人份</span></div><details class="dish"><summary><span>弗里卡西雞</span><b>做法</b></summary><div class="dish-body"><p class="muted">材料（影片份量）：帶骨雞腿 4 支、去骨雞腿排 3 隻（約 700 公克）、蘑菇 250 公克、洋蔥 1 顆、大蒜半顆、動物性鮮奶油（淡奶油）250 毫升、白葡萄酒 200 毫升、月桂葉、百里香、巴西里、鹽、黑胡椒、奶油、麵粉。另外加馬鈴薯當主食，3～4 顆。</p><ol><li>雞腿抹鹽和黑胡椒，雞皮朝下煎到金黃，翻面稍微煎一下後取出。</li><li>同一鍋放奶油，炒洋蔥、蒜和蘑菇到變軟。</li><li>撒一點麵粉炒勻，倒入白葡萄酒煮 1 分鐘，讓酒味散掉。</li><li>雞腿放回鍋裡，馬鈴薯去皮切大塊一起下鍋，加月桂葉、百里香，加水到雞肉一半高，蓋鍋小火燉約 25 分鐘，筷子能輕鬆插進馬鈴薯就好。</li><li>倒入鮮奶油煮到醬汁濃稠，用鹽、黑胡椒調味，撒巴西里。</li></ol><p class="muted">步驟是依影片材料整理的大致做法，細節以影片為準。</p><a class="btn solid" href="https://youtube.com/shorts/AiTiSVws0Uk" target="_blank" rel="noopener">看影片</a></div></details><details class="dish"><summary><span>康寶濃湯</span><b>做法</b></summary><div class="dish-body"><ol><li>照包裝說明加水，先攪散再開火。</li><li>邊煮邊攪拌，煮滾就好，可以打一顆蛋花進去。</li></ol></div></details></div>
+      <div class="card meal-card"><div class="day-head"><span class="date">12/26</span><span class="chip">晚餐</span></div><p class="muted">由其他帳篷掌廚，我們享用就好。</p></div>
+      <div class="card meal-card"><div class="day-head"><span class="date">12/26</span><span class="chip">下午茶或宵夜</span><span class="count">6 人份</span></div><details class="dish"><summary><span>融心香蕉麻糬起司餅</span><b>做法</b></summary><div class="dish-body"><p class="muted">材料：生切麻糬、香蕉、巧克力、乳酪絲、蛋。大致做法如下，細節以影片為準。</p><ol><li>麻糬切薄片，香蕉切片，蛋打散備用。</li><li>平底鍋抹少許油，先把麻糬片鋪平，小火煎到變軟、黏成一片。</li><li>倒入蛋液，蓋過麻糬。</li><li>趁蛋液還沒全熟，放上巧克力、鋪上香蕉片，再撒乳酪絲。</li><li>撒完乳酪絲後蓋上錫箔紙，小火燜到蛋熟、起司融化，對折起鍋，切塊吃。</li></ol><a class="btn solid" href="https://www.instagram.com/reel/DWZGO4KkaPv/" target="_blank" rel="noopener">看影片</a></div></details><details class="dish"><summary><span>湯圓</span><b>做法</b></summary><div class="dish-body"><ol><li>水煮滾後放湯圓，浮起來再煮 1 分鐘撈起。</li><li>甜湯三選一：黑糖加薑片煮成黑糖薑湯；紅茶包泡成紅茶加黑糖；薑茶粉包沖熱水。</li><li>想加麻糬的話，先煎到膨起再放進甜湯，煮 1～2 分鐘就好。</li></ol></div></details></div>
+      <div class="card meal-card"><div class="day-head"><span class="date">12/27</span><span class="chip">早餐</span><span class="count">6 人份</span></div><details class="dish"><summary><span>蛋餅</span><b>做法</b></summary><div class="dish-body"><ol><li>蛋加少許鹽和蔥花打散。</li><li>鍋子抹油倒入蛋液，趁半熟蓋上蛋餅皮。</li><li>翻面煎到餅皮金黃，捲起來切段。</li><li>沾醬油膏吃。</li></ol></div></details><details class="dish"><summary><span>煎蘿蔔糕</span><b>做法</b></summary><div class="dish-body"><ol><li>蘿蔔糕切 1 公分厚片。</li><li>鍋子抹油，中火每面煎 3～4 分鐘，煎到金黃酥脆。</li><li>沾醬油膏吃。</li></ol></div></details></div>
+    </div>
+    <div data-pane="shop" hidden>
+      <p class="lead">買到就打勾，打勾會記在你自己的手機上。油、鹽、黑胡椒照裝備頁自備。</p>
+      <div class="card"><div class="shop-h"><h3>好市多</h3><span class="count">貓</span></div><ul class="check"><li><label><input type="checkbox" id="m-beef"><span>無骨牛小排</span></label></li><li><label><input type="checkbox" id="m-chk"><span>去骨雞腿<small>年糕雞、弗里卡西雞</small></span></label></li><li><label><input type="checkbox" id="m-mush"><span>蘑菇<small>濃湯、弗里卡西雞</small></span></label></li><li><label><input type="checkbox" id="m-cheese"><span>起司絲<small>年糕雞、麻糬起司餅</small></span></label></li><li><label><input type="checkbox" id="m-cream"><span>動物性鮮奶油<small>濃湯、弗里卡西雞；中國叫淡奶油</small></span></label></li><li><label><input type="checkbox" id="m-milk"><span>牛奶<small>濃湯、炒蛋</small></span></label></li><li><label><input type="checkbox" id="m-cro"><span>可頌</span></label></li><li><label><input type="checkbox" id="m-egg"><span>蛋</span></label></li><li><label><input type="checkbox" id="m-mochi"><span>生切麻糬</span></label></li><li><label><input type="checkbox" id="m-zuc"><span>節瓜</span></label></li><li><label><input type="checkbox" id="m-tteok"><span>韓式年糕</span></label></li><li><label><input type="checkbox" id="m-gochu"><span>韓式辣醬</span></label></li></ul></div>
+      <div class="card"><div class="shop-h"><h3>菜市場</h3><span class="count">貓</span></div><ul class="check"><li><label><input type="checkbox" id="m-radish"><span>蘿蔔糕</span></label></li><li><label><input type="checkbox" id="m-tang"><span>白色小湯圓</span></label></li></ul></div>
+      <div class="card"><div class="shop-h"><h3>全聯／家樂福</h3><span class="count">小雞、吳</span></div><ul class="check"><li><label><input type="checkbox" id="m-shrimp"><span>擠管蝦滑</span></label></li><li><label><input type="checkbox" id="m-legs"><span>帶骨雞腿<small>弗里卡西雞</small></span></label></li><li><label><input type="checkbox" id="m-wine"><span>白葡萄酒<small>弗里卡西雞</small></span></label></li><li><label><input type="checkbox" id="m-herb"><span>月桂葉、百里香、巴西里<small>乾燥香草就可以，弗里卡西雞用</small></span></label></li><li><label><input type="checkbox" id="m-onion"><span>洋蔥</span></label></li><li><label><input type="checkbox" id="m-cab"><span>高麗菜</span></label></li><li><label><input type="checkbox" id="m-gsg"><span>蔥、薑、蒜<small>薑要多買，煮薑茶用</small></span></label></li><li><label><input type="checkbox" id="m-banana"><span>香蕉</span></label></li><li><label><input type="checkbox" id="m-butter"><span>奶油</span></label></li><li><label><input type="checkbox" id="m-flour"><span>麵粉</span></label></li><li><label><input type="checkbox" id="m-stock"><span>雞高湯塊</span></label></li><li><label><input type="checkbox" id="m-soy"><span>醬油膏<small>蘿蔔糕、蛋餅沾醬</small></span></label></li><li><label><input type="checkbox" id="m-sugar"><span>黑糖<small>湯圓用</small></span></label></li><li><label><input type="checkbox" id="m-honey"><span>黑糖蜜或蜂蜜<small>烤麻糬沾醬</small></span></label></li><li><label><input type="checkbox" id="m-knorr"><span>康寶濃湯</span></label></li><li><label><input type="checkbox" id="m-noodle"><span>泡麵</span></label></li><li><label><input type="checkbox" id="m-sausage"><span>香腸</span></label></li><li><label><input type="checkbox" id="m-wrap"><span>蛋餅皮</span></label></li><li><label><input type="checkbox" id="m-choc"><span>巧克力</span></label></li><li><label><input type="checkbox" id="m-foil"><span>錫箔紙<small>麻糬起司餅用</small></span></label></li><li><label><input type="checkbox" id="m-gochugaru"><span>韓式辣椒粉<small>年糕雞</small></span></label></li><li><label><input type="checkbox" id="m-mirin"><span>味醂<small>年糕雞</small></span></label></li><li><label><input type="checkbox" id="m-sweetp"><span>地瓜<small>年糕雞</small></span></label></li><li><label><input type="checkbox" id="m-sugarw"><span>糖<small>年糕雞</small></span></label></li><li><label><input type="checkbox" id="m-potato"><span>馬鈴薯<small>弗里卡西雞</small></span></label></li><li><label><input type="checkbox" id="m-tea"><span>紅茶包、薑茶粉包</span></label></li></ul></div>
+      <div class="card"><div class="shop-h"><h3>公共經費</h3></div><ul class="check"><li><label><input type="checkbox" id="m-marsh"><span>棉花糖<small>好市多</small></span></label></li><li><label><input type="checkbox" id="m-stick"><span>竹籤<small>全聯</small></span></label></li></ul></div>
+    </div>
+  </div>
+</dialog>
+
+
 <script>
 (function(){
   var views=["home","people","plan","food","weather","gear"];
@@ -591,6 +650,22 @@ h2:has(.legend){white-space:nowrap}
     save();count();
   });
   count();
+
+  // 我們帳篷的菜單
+  var dlg=document.getElementById("menuDlg");
+  function openMenu(){ if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute("open","")} }
+  document.querySelectorAll(".tent.ours").forEach(function(c){
+    c.addEventListener("click",openMenu);
+    c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openMenu()}});
+  });
+  document.getElementById("menuClose").addEventListener("click",function(){ if(dlg.close){dlg.close()}else{dlg.removeAttribute("open")} });
+  document.querySelectorAll(".dlg-tabs button").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll(".dlg-tabs button").forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false")});
+      document.querySelectorAll("[data-pane]").forEach(function(p){p.hidden=p.dataset.pane!==b.dataset.tab});
+      document.querySelector(".dlg-body").scrollTop=0;
+    });
+  });
 })();
 </script>
 </body>
